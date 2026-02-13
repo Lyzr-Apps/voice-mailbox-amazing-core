@@ -1,0 +1,65 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Voice Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "voice_email_agent",
+        "type": "Agent",
+        "label": "Voice Email Agent",
+        "nodeCategory": "agent",
+        "agent_id": "698ef624bcd54467497792a8",
+        "agent_name": "Voice Email Agent",
+        "agent_type": "voice",
+        "model": "gpt-4.1",
+        "provider": "openai"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Voice Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "voice_email_agent"
+      },
+      {
+        "source": "voice_email_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "698ef624bcd54467497792a8",
+      "name": "Voice Email Agent",
+      "description": "Connects to Gmail to fetch unread/recent emails, reads them aloud, answers clarifying questions, and provides summaries through natural voice conversation",
+      "agent_type": "voice",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "voice_config": {
+        "initiator": "human",
+        "message": "",
+        "language": "en",
+        "voice": "sage"
+      },
+      "tool_configs": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_FETCH_EMAILS", "GMAIL_FETCH_MESSAGE_BY_MESSAGE_ID"],
+          "persist_auth": true
+        }
+      ]
+    }
+  ]
+}

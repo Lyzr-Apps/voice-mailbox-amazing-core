@@ -1,0 +1,45 @@
+{
+  "agent_id": "698ef624bcd54467497792a8",
+  "agent_name": "Voice Email Agent",
+  "agent_type": "voice",
+  "accessor": "text",
+  "has_module_outputs": false,
+  "is_voice": true,
+  "schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "response": {
+            "type": "string",
+            "description": "The agent's spoken response about the user's emails"
+          },
+          "emails_discussed": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sender": { "type": "string" },
+                "subject": { "type": "string" },
+                "snippet": { "type": "string" },
+                "timestamp": { "type": "string" }
+              },
+              "required": ["sender", "subject", "snippet", "timestamp"],
+              "additionalProperties": false
+            },
+            "description": "List of emails discussed in this interaction"
+          },
+          "action_taken": {
+            "type": "string",
+            "description": "What action the agent performed (fetch_emails, read_email, summarize, etc.)"
+          }
+        },
+        "required": ["response", "emails_discussed", "action_taken"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

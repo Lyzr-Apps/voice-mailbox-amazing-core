@@ -1,0 +1,22 @@
+{
+  "agents": {
+    "voice_email_agent": {
+      "agent_id": "698ef624bcd54467497792a8",
+      "name": "Voice Email Agent",
+      "agent_type": "voice",
+      "voice_config": true,
+      "image_output_config": false,
+      "file_output": false,
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "tools": ["GMAIL_FETCH_EMAILS", "GMAIL_FETCH_MESSAGE_BY_MESSAGE_ID"],
+      "tool_source": "composio"
+    }
+  },
+  "knowledge_bases": {},
+  "schedules": {},
+  "workflow_pattern": "single_agent",
+  "created_at": "2026-02-13"
+}

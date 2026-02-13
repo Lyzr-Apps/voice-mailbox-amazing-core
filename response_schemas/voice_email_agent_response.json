@@ -1,0 +1,8 @@
+{
+  "agent_name": "Voice Email Agent",
+  "agent_id": "698ef624bcd54467497792a8",
+  "description": "Connects to Gmail to fetch unread/recent emails, reads them aloud, answers clarifying questions, and provides summaries through natural voice conversation",
+  "agent_type": "voice",
+  "accessor": "websocket",
+  "auto_generated": true
+}
